@@ -15,15 +15,6 @@ const server = http.createServer(app);
 
 const PORT = 3000;
 
-// ==================== CORS ====================
-
-const io = new Server(server, {
-  cors: {
-    origin: "https://chat-frontend-plum-one.vercel.app",
-    credentials: true
-  }
-});
-
 // ==================== BODY PARSER ====================
 
 app.use(
