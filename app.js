@@ -7,13 +7,21 @@ const cors = require("cors");
 
 const router = require("./route/route");
 const messageRouter = require("./route/messageRoute");
-
 const { initializeSocket } = require("./socket");
 
 const app = express();
 const server = http.createServer(app);
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+
+// ==================== CORS ====================
+
+app.use(
+  cors({
+    origin: "https://chat-frontend-plum-one.vercel.app",
+    credentials: true,
+  })
+);
 
 // ==================== BODY PARSER ====================
 
@@ -37,7 +45,9 @@ app.get("/api/status", (req, res) => {
 });
 
 // ==================== MONGODB ====================
-console.log(process.env.MONGO_URI)
+
+console.log(process.env.MONGO_URI);
+
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {

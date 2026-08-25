@@ -1,13 +1,14 @@
 const { Server } = require("socket.io");
 
 const userSocketMap = {};
-
 let io;
 
 const initializeSocket = (server) => {
   io = new Server(server, {
     cors: {
       origin: "https://chat-frontend-plum-one.vercel.app",
+      methods: ["GET", "POST"],
+      credentials: true,
     },
   });
 
@@ -26,10 +27,7 @@ const initializeSocket = (server) => {
 
         delete userSocketMap[userId];
 
-        io.emit(
-          "getOnlineUsers",
-          Object.keys(userSocketMap)
-        );
+        io.emit("getOnlineUsers", Object.keys(userSocketMap));
       });
     }
   });
