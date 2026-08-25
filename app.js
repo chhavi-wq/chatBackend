@@ -20,7 +20,6 @@ const PORT = 3000;
 const io = new Server(server, {
   cors: {
     origin: "https://chat-frontend-plum-one.vercel.app",
-    methods: ["GET", "POST"],
     credentials: true
   }
 });
